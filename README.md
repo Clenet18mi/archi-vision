@@ -2,47 +2,62 @@
 
 Outil d'analyse de données avec traitement de fichiers et génération automatique de graphiques.
 
-## 🚀 Features
+## 🚀 Démarrage Rapide (Docker)
 
-- ✅ Traitement de fichiers CSV/JSON avec validation
-- ✅ Génération de graphiques automatiques (matplotlib, plotly)
-- ✅ API ultra-rapide avec FastAPI et async
-- ✅ Intégration Docker complète
-- ✅ Base de données PostgreSQL avec Alembic migrations
-- ✅ Interface web moderne avec Chart.js
-- ✅ Export des résultats en PDF/Excel
-- ✅ Cache Redis pour performances
+```bash
+# Démarrer tous les services
+docker-compose up -d
+
+# Les migrations Alembic s'exécutent automatiquement au démarrage
+# Si besoin, exécuter manuellement :
+docker-compose exec archi-vision alembic upgrade head
+
+# Accéder à l'API
+# http://localhost:8001
+# Documentation: http://localhost:8001/docs
+```
 
 ## 📋 Prérequis
 
-- Python 3.10+
-- PostgreSQL 14+
-- Docker (optionnel)
-- Redis (optionnel, pour le cache)
+- Docker & Docker Compose
 
-## 🔧 Installation
+## 🔧 Commandes Utiles
 
 ```bash
-pip install -r requirements.txt
-alembic upgrade head
+# Voir les logs
+docker-compose logs -f archi-vision
+
+# Arrêter les services
+docker-compose down
+
+# Redémarrer
+docker-compose restart
+
+# Exécuter les migrations
+docker-compose exec archi-vision alembic upgrade head
 ```
-
-## 🏃 Démarrage
-
-```bash
-uvicorn main:app --reload
-```
-
-API disponible sur `http://localhost:8000`
-Documentation : `http://localhost:8000/docs`
 
 ## 📦 Technologies
 
 - FastAPI
-- Python 3.10+
+- Python 3.11
+- PostgreSQL 14
+- Redis
 - Pandas
 - Matplotlib / Plotly
-- PostgreSQL
 - Alembic (migrations)
-- Docker
-- Redis
+
+## 🌐 Ports
+
+- API : http://localhost:8001
+- Documentation : http://localhost:8001/docs
+- PostgreSQL : localhost:5432
+- Redis : localhost:6379
+
+## 📝 Endpoints
+
+- `POST /upload/csv` - Upload fichier CSV
+- `POST /upload/json` - Upload fichier JSON
+- `POST /generate-chart` - Générer un graphique
+- `GET /charts/{chart_id}` - Récupérer un graphique
+- `GET /health` - Health check

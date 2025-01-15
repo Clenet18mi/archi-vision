@@ -1,19 +1,23 @@
-version: '3.8'
-
 services:
   archi-vision:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
     ports:
-      - "8000:8000"
+      - "8001:8000"
     volumes:
       - ./uploads:/app/uploads
       - ./charts:/app/charts
     environment:
       - DATABASE_URL=postgresql://postgres:postgres@db:5432/archivision
       - REDIS_URL=redis://redis:6379
+    networks:
+      - archi-vision-network
     depends_on:
-      - db
-      - redis
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
 
   db:
     image: postgres:14
@@ -23,13 +27,26 @@ services:
       - POSTGRES_DB=archivision
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    networks:
+      - archi-vision-network
     ports:
       - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   redis:
     image: redis:7-alpine
+    networks:
+      - archi-vision-network
     ports:
       - "6379:6379"
 
 volumes:
   postgres_data:
+
+networks:
+  archi-vision-network:
+    driver: bridge
