@@ -18,7 +18,7 @@ RUN pip install --no-cache-dir -r requirements.txt || pip install fastapi uvicor
 COPY . .
 
 # Create directories
-RUN mkdir -p uploads charts
+RUN mkdir -p uploads charts templates
 
 # Expose port
 EXPOSE 8000

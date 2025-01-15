@@ -1,6 +1,7 @@
 from fastapi import FastAPI, UploadFile, File, HTTPException
-from fastapi.responses import JSONResponse, FileResponse
+from fastapi.responses import JSONResponse, FileResponse, HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 import pandas as pd
 import matplotlib.pyplot as plt
 import plotly.graph_objects as go
@@ -27,8 +28,16 @@ CHARTS_DIR = "charts"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 os.makedirs(CHARTS_DIR, exist_ok=True)
 
-@app.get("/")
+@app.get("/", response_class=HTMLResponse)
 async def root():
+    try:
+        with open("templates/index.html", "r", encoding="utf-8") as f:
+            return HTMLResponse(content=f.read())
+    except FileNotFoundError:
+        return HTMLResponse(content="<h1>Archi-Vision</h1><p>Template not found. API available at /api</p>", status_code=200)
+
+@app.get("/api")
+async def api_info():
     return {
         "message": "Archi-Vision API",
         "version": "1.0.0",
