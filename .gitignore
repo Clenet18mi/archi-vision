@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+*.png
+*.jpg
+*.pdf
+*.xlsx
+uploads/
+charts/
+*.log
+.env
+.venv
